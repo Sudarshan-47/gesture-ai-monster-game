@@ -1,15 +1,13 @@
 def detect_gesture(landmarks):
 
-    if len(landmarks) == 0:
-        return "None"
+    if not landmarks:
+        return "NONE"
 
-    # finger tip y positions
-    tips = [8,12,16,20]
-
+    tips = [8, 12, 16, 20]
     fingers = []
 
     for tip in tips:
-        if landmarks[tip][1] < landmarks[tip-2][1]:
+        if landmarks[tip][1] < landmarks[tip - 2][1]:
             fingers.append(1)
         else:
             fingers.append(0)
@@ -18,9 +16,11 @@ def detect_gesture(landmarks):
 
     if total == 0:
         return "FIST"
-    elif total == 4:
+
+    elif total >= 4:
         return "OPEN"
-    elif fingers[0] == 1 and sum(fingers)==1:
-        return "POINT"
-    else:
-        return "UNKNOWN"
+
+    elif fingers[0] == 1 and total == 1:
+        return "INDEX"
+
+    return "UNKNOWN"
